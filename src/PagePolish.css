@@ -1,0 +1,111 @@
+/* Editorial spacing for the public marketing pages. Contact is deliberately excluded. */
+.bp-page:has(.bp-service-grid, .bp-feature, .bp-method, .bp-journal-grid) .bp-page-head {
+    max-width: none;
+    border-bottom: 1px solid var(--bp-edge);
+    padding-bottom: clamp(1.6rem, 4vw, 3.6rem);
+    margin-bottom: clamp(1.75rem, 4.2vw, 3.45rem);
+}
+.bp-page:has(.bp-service-grid, .bp-feature, .bp-method, .bp-journal-grid) .bp-page-head h1 {
+    max-width: 15ch;
+    text-wrap: pretty;
+}
+.bp-page:has(.bp-method) .bp-page-head h1 { max-width: 17ch; }
+
+@media (min-width: 1024px) {
+    .bp-page:has(.bp-service-grid, .bp-feature, .bp-method, .bp-journal-grid) .bp-page-head {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+        column-gap: clamp(2.25rem, 6vw, 5rem);
+        align-items: end;
+    }
+    .bp-page:has(.bp-service-grid, .bp-feature, .bp-method, .bp-journal-grid) .bp-page-head > .bp-kicker {
+        grid-column: 1 / -1;
+    }
+    .bp-page:has(.bp-service-grid, .bp-feature, .bp-method, .bp-journal-grid) .bp-page-head h1 {
+        font-size: clamp(3.6rem, 5.6vw, 5.35rem);
+        margin: .18em 0 0;
+    }
+    .bp-page:has(.bp-service-grid, .bp-feature, .bp-method, .bp-journal-grid) .bp-page-head .bp-lede {
+        padding-left: 1.25rem;
+        border-left: 1px solid #466287;
+    }
+}
+
+.bp-service-card .bp-card-top > svg { flex: 0 0 auto; }
+.bp-service-card .bp-card-top .bp-kicker { text-align: right; }
+.bp-service-card .bp-service-check {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+.bp-service-card > p:not(.bp-service-check) { margin-bottom: 1.45rem; }
+
+.bp-feature .bp-flow {
+    background: linear-gradient(145deg, #162746, #0c1527 80%);
+    border-color: #395374;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+.bp-feature .bp-flow ol { margin-top: 1rem; }
+.bp-method li { padding-block: clamp(1.1rem, 2.7vw, 1.8rem); }
+.bp-method li > .bp-kicker {
+    display: grid;
+    place-items: center;
+    min-width: 2.15rem;
+    min-height: 2.15rem;
+    flex: 0 0 auto;
+    margin-top: .08rem;
+    border-radius: .55rem;
+    background: #13213a;
+}
+.bp-journal-card { align-items: start; }
+.bp-journal-card .bp-journal-art { margin-top: .1rem; }
+.bp-journal-card h2 { text-wrap: pretty; }
+
+.bp-page:has(> article > .bp-prose) > article > .bp-page-head {
+    border-bottom: 1px solid var(--bp-edge);
+    padding-bottom: clamp(1.4rem, 4vw, 3rem);
+}
+.bp-page:has(> article > .bp-prose) > article > .bp-prose {
+    max-width: 43rem;
+    margin-inline: auto;
+}
+
+/* Reuse the homepage's pale-blue wayfinding on the detail pages. */
+.bp-service-card:target {
+    border-color: #789bcc;
+    background: linear-gradient(145deg, #16253e, var(--bp-panel) 75%);
+}
+.bp-service-card .bp-service-check strong { color: var(--bp-blue); }
+
+.bp-journal-card {
+    position: relative;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+.bp-journal-card:has(h2 a:is(:hover, :focus-visible)) {
+    background-color: #121e33;
+    border-color: #4a6388;
+}
+.bp-journal-card h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+.bp-journal-card h2 a:focus-visible::after {
+    outline: 2px solid var(--bp-blue);
+    outline-offset: -4px;
+}
+@media (min-width: 760px) {
+    .bp-journal-grid > .bp-journal-card:first-child {
+        grid-column: 1 / -1;
+        grid-template-columns: clamp(8.5rem, 20vw, 14rem) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1.6rem, 4.5vw, 4rem);
+        background-image: radial-gradient(ellipse at 15% 54%, #1a2c4b, transparent 66%);
+    }
+    .bp-journal-grid > .bp-journal-card:first-child h2 {
+        font-size: clamp(1.5rem, 3.3vw, 3.1rem);
+    }
+    .bp-journal-grid > .bp-journal-card:first-child p:not(.bp-kicker) {
+        font-size: 1.05rem;
+    }
+}

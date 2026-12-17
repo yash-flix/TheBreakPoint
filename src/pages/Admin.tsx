@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
+import SzaAdminInbox from '../components/SzaAdminInbox';
 
-// Backend URL - use local for development, production for deployed site
-const API_BASE_URL = "https://thebreakpoint-dttn.onrender.com"; // Production
-// const API_BASE_URL = "http://localhost:5001"; // Local development
-const API_URL = `${API_BASE_URL}/api`;
+// Development/private preview must never fall back to the production admin API.
+const preview = import.meta.env.DEV || import.meta.env.VITE_PRIVATE_PREVIEW === 'true';
+const baseUrl = preview ? '' : String(import.meta.env.VITE_ADMIN_API_BASE_URL || 'https://thebreakpoint-dttn.onrender.com').replace(/\/+$/, '');
+const API_URL = baseUrl ? `${baseUrl}/api` : '';
 
 interface ContactSubmission {
     _id: string;
@@ -17,39 +18,38 @@ interface ContactSubmission {
 }
 
 const Admin = () => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [adminToken, setAdminToken] = useState('');
+    const [section, setSection] = useState<'contacts' | 'sza'>('contacts');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [contacts, setContacts] = useState<ContactSubmission[]>([]);
     const [loadingContacts, setLoadingContacts] = useState(false);
 
-    // Check if already authenticated on mount
+    // Verify a saved session before showing either inbox.
     useEffect(() => {
+        if (!API_URL) return;
         const token = localStorage.getItem('adminToken');
-        if (token) {
-            verifyToken(token);
-        }
-    }, []);
-
-    const verifyToken = async (token: string) => {
-        try {
-            const response = await axios.get(`${API_URL}/admin/verify`, {
-                headers: { 'x-auth-token': token }
-            });
-            if (response.data.success) {
-                setIsAuthenticated(true);
-                fetchContacts(token);
-            } else {
+        if (!token) return;
+        const controller = new AbortController();
+        const clearStaleToken = () => {
+            if (!controller.signal.aborted && localStorage.getItem('adminToken') === token) {
                 localStorage.removeItem('adminToken');
             }
-        } catch (err) {
-            localStorage.removeItem('adminToken');
-        }
-    };
+        };
+        axios.get(`${API_URL}/admin/verify`, {
+            headers: { 'x-auth-token': token }, signal: controller.signal,
+        }).then(({ data }) => {
+            if (controller.signal.aborted || localStorage.getItem('adminToken') !== token) return;
+            if (data.success === true) setAdminToken(token);
+            else clearStaleToken();
+        }).catch(clearStaleToken);
+        return () => controller.abort();
+    }, []);
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!API_URL) { setError('Admin access is disabled in this preview.'); return; }
         setError('');
         setLoading(true);
 
@@ -60,40 +60,39 @@ const Admin = () => {
 
             if (response.data.success) {
                 localStorage.setItem('adminToken', response.data.token);
-                setIsAuthenticated(true);
+                setAdminToken(response.data.token);
                 setPassword('');
-                fetchContacts(response.data.token);
             }
-        } catch (err: any) {
-            setError(err.response?.data?.msg || 'Login failed. Please try again.');
+        } catch {
+            setError('Login failed. Please try again.');
         } finally {
             setLoading(false);
         }
     };
 
-    const fetchContacts = async (token: string) => {
+    useEffect(() => {
+        if (!API_URL || !adminToken || section !== 'contacts') return;
+        const controller = new AbortController();
         setLoadingContacts(true);
-        try {
-            const response = await axios.get(`${API_URL}/admin/contacts`, {
-                headers: { 'x-auth-token': token }
-            });
+        axios.get(`${API_URL}/admin/contacts`, {
+            headers: { 'x-auth-token': adminToken }, signal: controller.signal,
+        }).then(({ data }) => {
+            if (!controller.signal.aborted && data.success === true) setContacts(data.data);
+        }).catch(() => {
+            if (!controller.signal.aborted) setError('Failed to fetch contact submissions');
+        }).finally(() => {
+            if (!controller.signal.aborted) setLoadingContacts(false);
+        });
+        return () => controller.abort();
+    }, [adminToken, section]);
 
-            if (response.data.success) {
-                setContacts(response.data.data);
-            }
-        } catch (err: any) {
-            setError('Failed to fetch contact submissions');
-            console.error('Error fetching contacts:', err);
-        } finally {
-            setLoadingContacts(false);
-        }
-    };
-
-    const handleLogout = () => {
+    const handleLogout = useCallback(() => {
         localStorage.removeItem('adminToken');
-        setIsAuthenticated(false);
+        setAdminToken('');
+        setSection('contacts');
         setContacts([]);
-    };
+        setError('');
+    }, []);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -106,7 +105,7 @@ const Admin = () => {
         });
     };
 
-    if (!isAuthenticated) {
+    if (!adminToken) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-ink-950 px-4">
                 <div className="w-full max-w-md">
@@ -166,7 +165,7 @@ const Admin = () => {
                     <div>
                         {/* <h1 className="text-4xl font-bold text-white mb-2">Contact Submissions</h1> */}
                         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist-700">
-                            {contacts.length} {contacts.length === 1 ? 'submission' : 'submissions'} total
+                            {section === 'contacts' ? `${contacts.length} ${contacts.length === 1 ? 'submission' : 'submissions'} total` : 'Admin inbox'}
                         </p>
                     </div>
                     <button
@@ -180,8 +179,15 @@ const Admin = () => {
                     </button>
                 </div>
 
-                {/* Loading State */}
-                {loadingContacts ? (
+                <div role="group" aria-label="Admin inboxes" className="mb-6 flex flex-wrap gap-2">
+                    <button type="button" aria-pressed={section === 'contacts'} className={`rounded-full border hairline px-4 py-2 text-sm ${section === 'contacts' ? 'bg-ice-300 text-ink-950' : ''}`} onClick={() => setSection('contacts')}>Contact submissions</button>
+                    <button type="button" aria-pressed={section === 'sza'} className={`rounded-full border hairline px-4 py-2 text-sm ${section === 'sza' ? 'bg-ice-300 text-ink-950' : ''}`} onClick={() => setSection('sza')}>Sza enquiries</button>
+                </div>
+
+                {section === 'contacts' && error && <p role="alert" className="mb-4 text-red-300">{error}</p>}
+                {section === 'sza' ? (
+                    <SzaAdminInbox apiUrl={API_URL} token={adminToken} onSessionExpired={handleLogout} />
+                ) : loadingContacts ? (
                     <div className="flex items-center justify-center py-20">
                         <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-ice-300"></div>
                     </div>

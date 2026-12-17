@@ -5,7 +5,7 @@ const Contact = require('../models/Contact');
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const NOTIFY_FROM = process.env.RESEND_FROM || 'TheBreakPoint <onboarding@resend.dev>';
-const NOTIFY_TO = (process.env.CONTACT_NOTIFY_TO || 'yash.tushar13@gmail.com,dishants0605@gmail.com')
+const NOTIFY_TO = (process.env.CONTACT_NOTIFY_TO || '')
     .split(',')
     .map((addr) => addr.trim())
     .filter(Boolean);
@@ -25,7 +25,7 @@ const escapeHtml = (value) =>
 // Email the team about a new submission. Never throws — the submission is
 // already saved, so a mail failure should only be logged.
 const sendContactNotification = async (saved) => {
-    if (!resend) return;
+    if (!resend || NOTIFY_TO.length === 0) return;
 
     const rows = [
         ['Name', saved.name],
@@ -61,12 +61,12 @@ const sendContactNotification = async (saved) => {
             text,
         });
         if (error) {
-            console.error('❌ Resend rejected contact notification:', error);
+            console.error('Contact notification was rejected.');
         } else {
             console.log('📧 Contact notification sent:', data?.id);
         }
     } catch (err) {
-        console.error('❌ Failed to send contact notification:', err);
+        console.error('Contact notification failed.');
     }
 };
 
@@ -75,16 +75,6 @@ const sendContactNotification = async (saved) => {
 // @access  Public
 router.post('/', async (req, res) => {
     const { name, email, contact, subject, message } = req.body;
-
-    // Debug: Log received data
-    console.log('📥 Received contact form data:');
-    console.log('   Name:', name);
-    console.log('   Email:', email);
-    console.log('   Contact:', contact);
-    console.log('   Subject:', subject);
-    console.log('   Message:', message || '(empty/not provided)');
-    console.log('   Message type:', typeof message);
-    console.log('   Full body:', JSON.stringify(req.body, null, 2));
 
     // Simple validation
     if (!name || !email || !contact || !subject) {
@@ -116,15 +106,6 @@ router.post('/', async (req, res) => {
         const newContact = new Contact(contactData);
 
         const savedContact = await newContact.save();
-        console.log('✅ New contact saved to MongoDB Atlas:');
-        console.log('   Name:', savedContact.name);
-        console.log('   Email:', savedContact.email);
-        console.log('   Contact:', savedContact.contact);
-        console.log('   Subject:', savedContact.subject);
-        console.log('   Message:', savedContact.message || '(none)');
-        console.log('   Created At:', savedContact.createdAt);
-        console.log('   ID:', savedContact._id);
-
         await sendContactNotification(savedContact);
 
         res.status(201).json({ 
@@ -133,59 +114,10 @@ router.post('/', async (req, res) => {
             data: savedContact 
         });
     } catch (err) {
-        console.error('❌ Error saving contact to MongoDB:', err);
+        console.error('Contact save failed.');
         res.status(500).json({ 
             success: false,
-            msg: 'Server Error', 
-            error: err.message 
-        });
-    }
-});
-
-// @route   GET api/contact
-// @desc    Get all contact submissions (for verification)
-// @access  Public
-router.get('/', async (req, res) => {
-    try {
-        const contacts = await Contact.find().sort({ createdAt: -1 });
-        console.log(`📋 Retrieved ${contacts.length} contact submissions from MongoDB Atlas`);
-        res.json({ 
-            success: true,
-            count: contacts.length,
-            data: contacts 
-        });
-    } catch (err) {
-        console.error('❌ Error fetching contacts:', err);
-        res.status(500).json({ 
-            success: false,
-            msg: 'Server Error', 
-            error: err.message 
-        });
-    }
-});
-
-// @route   GET api/contact/:id
-// @desc    Get a single contact submission by ID
-// @access  Public
-router.get('/:id', async (req, res) => {
-    try {
-        const contact = await Contact.findById(req.params.id);
-        if (!contact) {
-            return res.status(404).json({ 
-                success: false,
-                msg: 'Contact not found' 
-            });
-        }
-        res.json({ 
-            success: true,
-            data: contact 
-        });
-    } catch (err) {
-        console.error('❌ Error fetching contact:', err);
-        res.status(500).json({ 
-            success: false,
-            msg: 'Server Error', 
-            error: err.message 
+            msg: 'Server Error'
         });
     }
 });
