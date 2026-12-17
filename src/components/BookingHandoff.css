@@ -1,0 +1,115 @@
+.bp-handoff {
+    min-width: 0;
+    width: 100%;
+    max-width: 35rem;
+    justify-self: end;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.25rem, 3vw, 2.35rem);
+    border: 1px solid #2a3a55;
+    border-radius: 1.25rem;
+    background: radial-gradient(ellipse at 94% 108%, #233e6f 0%, #101d34 43%, #0b1423 76%);
+    box-shadow: 0 1.7rem 4.5rem -1.8rem #03060d;
+}
+
+.bp-handoff__caption,
+.bp-handoff__label {
+    color: #a9caff;
+    font: 400 .7rem/1.4 var(--bp-mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+.bp-handoff__caption {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: clamp(1.3rem, 3vw, 2.35rem);
+}
+.bp-handoff__caption span { color: #7d9dc7; }
+.bp-handoff__stages { display: grid; gap: .9rem; list-style: none; padding: 0; margin: 0; }
+.bp-handoff__message {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .75rem;
+    align-items: start;
+    width: min(92%, 23rem);
+    border: 1px solid #3e5679;
+    border-radius: 1rem 1rem 1rem .28rem;
+    padding: 1.05rem min(1.25rem, 4%);
+    background: #14223a;
+}
+.bp-handoff__message > svg { color: #a9caff; margin-top: .05rem; }
+.bp-handoff__message blockquote {
+    margin: .32rem 0 0;
+    color: #edf3ff;
+    font-size: clamp(1rem, 1.55vw, 1.2rem);
+    line-height: 1.42;
+    font-weight: 700;
+    text-wrap: pretty;
+}
+.bp-handoff__transfer {
+    justify-self: center;
+    display: flex;
+    gap: .55rem;
+    align-items: center;
+    color: #d5e4fd;
+    font-size: .81rem;
+    line-height: 1.4;
+}
+.bp-handoff__transfer svg { flex: 0 0 auto; color: #b8d5ff; }
+.bp-handoff__task {
+    justify-self: end;
+    width: min(89%, 22.8rem);
+    border: 1px solid #6789ba;
+    border-radius: 1rem;
+    padding: clamp(.95rem, 2vw, 1.25rem);
+    background: linear-gradient(136deg, #203559, #162540 70%);
+    box-shadow: 0 .8rem 1.7rem #060e1d70, inset 0 1px 0 #adcfff22;
+}
+.bp-handoff__task-heading { display: flex; gap: .75rem; align-items: center; }
+.bp-handoff__calendar {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    color: #10203b;
+    background: #b5d3ff;
+    border-radius: .62rem;
+}
+.bp-handoff__task-title {
+    color: #f3f7ff;
+    margin: .15rem 0 0;
+    font: 700 clamp(1.17rem, 1.9vw, 1.5rem)/1.1 var(--bp-display);
+    letter-spacing: -.035em;
+}
+.bp-handoff__detail {
+    padding-block: .75rem .4rem;
+    margin: .85rem 0 0;
+    border-top: 1px solid #526b8e;
+    color: #f2f6ff;
+    font-size: .86rem;
+    font-weight: 700;
+}
+.bp-handoff__status { display: flex; align-items: flex-start; gap: .45rem; color: #cce0ff; font-size: .78rem; }
+.bp-handoff__status svg { flex: 0 0 auto; margin-top: .1rem; }
+
+@media (max-width: 860px) { .bp-handoff { justify-self: start; } }
+@media (max-width: 400px) {
+    .bp-handoff__message, .bp-handoff__task { width: 100%; }
+    .bp-handoff__transfer { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bp-handoff__message, .bp-handoff__transfer, .bp-handoff__task {
+        animation: bp-handoff-arrive 640ms cubic-bezier(.18, .75, .27, 1) backwards;
+    }
+    .bp-handoff__transfer { animation-delay: 110ms; }
+    .bp-handoff__task { animation-delay: 220ms; }
+    @keyframes bp-handoff-arrive {
+        from { opacity: .38; translate: 0 10px; }
+        to { opacity: 1; translate: 0 0; }
+    }
+}

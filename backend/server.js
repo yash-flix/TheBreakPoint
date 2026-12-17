@@ -23,6 +23,9 @@ app.use(helmet({
     }
 }));
 
+// Sza has a separate small JSON budget and explicit origin policy.
+app.use('/api/sza-enquiries', require('./routes/szaEnquiries').createSzaEnquiries());
+
 // Middleware
 app.use(express.json({ limit: '10mb' })); // Limit request size
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));

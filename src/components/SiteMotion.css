@@ -1,0 +1,29 @@
+.bp-reading-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bp-scroll-reveal:not(:focus-within) {
+    animation: bp-enter-content 560ms cubic-bezier(.17, .75, .26, 1) var(--bp-reveal-delay, 0ms) backwards;
+  }
+
+  @keyframes bp-enter-content {
+    from { opacity: .32; translate: 0 15px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .bp-reading-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      z-index: 51;
+      background: var(--bp-blue, #a9caff);
+      pointer-events: none;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: bp-read-article auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes bp-read-article { to { transform: scaleX(1); } }
+  }
+}

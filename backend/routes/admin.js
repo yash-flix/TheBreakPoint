@@ -1,10 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const rateLimit = require('express-rate-limit');
 const Contact = require('../models/Contact');
 const { logAdminAction } = require('../utils/adminLogger');
+const { hasAdminSecret, issueAdminToken, createAdminVerifier } = require('../utils/adminAuth');
+const { createAdminSzaList } = require('./adminSzaEnquiries');
 
 // Rate limiter for login attempts - max 5 attempts per 15 minutes
 const loginLimiter = rateLimit({
@@ -20,36 +21,8 @@ const loginLimiter = rateLimit({
     skipSuccessfulRequests: true
 });
 
-// Middleware to verify admin token
-const verifyAdminToken = (req, res, next) => {
-    const token = req.header('x-auth-token');
-
-    if (!token) {
-        logAdminAction('UNAUTHORIZED_ACCESS_ATTEMPT', {
-            ip: req.ip,
-            endpoint: req.originalUrl
-        });
-        return res.status(401).json({
-            success: false,
-            msg: 'Access denied. Authentication required.'
-        });
-    }
-
-    try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        req.admin = decoded.admin;
-        next();
-    } catch (err) {
-        logAdminAction('INVALID_TOKEN_ATTEMPT', {
-            ip: req.ip,
-            error: err.message
-        });
-        res.status(401).json({
-            success: false,
-            msg: 'Invalid or expired token.'
-        });
-    }
-};
+const verifyAdminToken = createAdminVerifier();
+router.get('/sza-enquiries', verifyAdminToken, createAdminSzaList());
 
 // @route   POST api/admin/login
 // @desc    Admin login with password
@@ -85,12 +58,11 @@ router.post('/login', loginLimiter, async (req, res) => {
         // Get hashed password from environment
         const hashedPassword = process.env.ADMIN_PASSWORD_HASH;
 
-        if (!hashedPassword) {
-            console.error('❌ CRITICAL CONFIG ERROR: ADMIN_PASSWORD_HASH environment variable is not defined!');
-            console.error('💡 Please add ADMIN_PASSWORD_HASH to your environment variables on Render.com');
+        if (!hashedPassword || !hasAdminSecret()) {
+            console.error('Admin authentication is not configured.');
             logAdminAction('LOGIN_FAILED_CONFIG_ERROR', {
                 ip: req.ip,
-                reason: 'Missing ADMIN_PASSWORD_HASH configuration'
+                reason: 'Missing admin configuration'
             });
             return res.status(500).json({
                 success: false,
@@ -112,45 +84,9 @@ router.post('/login', loginLimiter, async (req, res) => {
             });
         }
 
-        // Create JWT token with 2-hour expiration
-        const payload = {
-            admin: {
-                authenticated: true,
-                timestamp: Date.now(),
-                ip: req.ip
-            }
-        };
-
-        jwt.sign(
-            payload,
-            process.env.JWT_SECRET,
-            { expiresIn: '2h' },
-            (err, token) => {
-                if (err) {
-                    console.error('❌ JWT signing error:', err);
-                    logAdminAction('LOGIN_FAILED_JWT_ERROR', {
-                        ip: req.ip,
-                        error: err.message
-                    });
-                    return res.status(500).json({
-                        success: false,
-                        msg: 'Authentication error. Please try again.'
-                    });
-                }
-
-                logAdminAction('LOGIN_SUCCESS', {
-                    ip: req.ip,
-                    timestamp: new Date().toISOString()
-                });
-
-                res.json({
-                    success: true,
-                    token,
-                    expiresIn: '2h',
-                    msg: 'Authentication successful'
-                });
-            }
-        );
+        const token = issueAdminToken();
+        logAdminAction('LOGIN_SUCCESS', { ip: req.ip });
+        res.json({ success: true, token, expiresIn: '2h', msg: 'Authentication successful' });
     } catch (err) {
         console.error('❌ Login error:', err);
         logAdminAction('LOGIN_ERROR', {

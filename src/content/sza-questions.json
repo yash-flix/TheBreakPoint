@@ -1,0 +1,554 @@
+[
+  {
+    "category": "AI services",
+    "questions": [
+      {
+        "id": "whatsapp",
+        "question": "What can an enterprise WhatsApp agent do?",
+        "answer": "It can qualify inbound enquiries, collect booking preferences or guide partner onboarding. Staff can take over with the conversation context.",
+        "aliases": [
+          "enterprise whatsapp agents",
+          "whatsapp agents",
+          "whatsapp agent",
+          "whatsapp automation",
+          "automate whatsapp",
+          "whatsapp bot",
+          "whatsapp"
+        ]
+      },
+      {
+        "id": "voice",
+        "question": "Can you build an AI sales calling agent?",
+        "answer": "We focus on inbound sales calls and requested callbacks, not unsolicited calls. An agent can record the outcome in the CRM and pass uncertain cases to a salesperson.",
+        "aliases": [
+          "sales calling agent",
+          "sales calling",
+          "voice agent",
+          "voice bot",
+          "ai calling",
+          "sales calls",
+          "voice"
+        ]
+      },
+      {
+        "id": "qa",
+        "question": "How can AI help contact-center agents?",
+        "answer": "A copilot can suggest replies and summarize conversations for human agents. Quality checks can flag conversations for a reviewer.",
+        "aliases": [
+          "contact center copilot",
+          "contact center agent assist",
+          "contact center agents",
+          "call summaries",
+          "call center agents",
+          "call centre agents",
+          "conversation qa",
+          "quality assurance",
+          "copilot"
+        ]
+      },
+      {
+        "id": "multichannel",
+        "question": "Can an agent support customers across channels?",
+        "answer": "A workflow can handle routine requests such as order status or rescheduling across phone, chat and WhatsApp, with a route to a person when needed.",
+        "aliases": [
+          "multichannel customer service",
+          "omnichannel",
+          "across channels",
+          "multiple channels",
+          "order status"
+        ]
+      },
+      {
+        "id": "it",
+        "question": "Can you automate IT or shared-services tickets?",
+        "answer": "An assistant can collect ticket details, suggest a category, route a request and draft a resolution for staff to review in the existing service desk.",
+        "aliases": [
+          "shared services tickets",
+          "ticket triage",
+          "service desk",
+          "help desk tickets",
+          "it support",
+          "automate tickets"
+        ]
+      },
+      {
+        "id": "documents",
+        "question": "Can AI review documents and invoices?",
+        "answer": "It can extract fields, compare them with existing records and flag mismatches for a reviewer. People can handle unclear cases or exceptions.",
+        "aliases": [
+          "review documents",
+          "document review",
+          "document intake",
+          "process invoices",
+          "extract invoice details",
+          "review invoices",
+          "invoice processing",
+          "extract fields",
+          "invoices"
+        ]
+      },
+      {
+        "id": "knowledge",
+        "question": "Can an assistant answer questions from our internal documents?",
+        "answer": "A knowledge assistant can use approved manuals or policies, cite its sources, and respect the permissions of the person asking.",
+        "aliases": [
+          "internal documents",
+          "knowledge assistant",
+          "knowledge base assistant",
+          "policy question",
+          "query internal policies",
+          "internal policies",
+          "internal knowledge",
+          "approved manuals"
+        ]
+      },
+      {
+        "id": "readiness",
+        "question": "Can you evaluate an AI assistant we already have?",
+        "answer": "The team can assess an existing assistant for wrong answers, failed actions, latency and cost, then prioritize fixes before wider rollout.",
+        "aliases": [
+          "test our existing agent",
+          "evaluate existing assistant",
+          "evaluate our agent",
+          "ai evaluation",
+          "ai readiness",
+          "existing ai assistant"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Pilots, timeline & pricing",
+    "questions": [
+      {
+        "id": "pilot",
+        "question": "How does a pilot work?",
+        "answer": "Start with one workflow and one team. Agree on a baseline and success measures, test with a human fallback, then use the results to decide whether to expand.",
+        "aliases": [
+          "how do we work",
+          "how do you work",
+          "what is your process",
+          "what s your process",
+          "process from discovery",
+          "pilot process",
+          "how does a pilot",
+          "run a pilot",
+          "start a pilot",
+          "pilot"
+        ]
+      },
+      {
+        "id": "timeline",
+        "question": "How long does it take to get my work done?",
+        "answer": "There is no standard delivery time. It depends on the workflow, integrations, access and approvals. The team will agree on a timeline with you after scoping.",
+        "aliases": [
+          "how much time does it take for us to deliver",
+          "how much time does it take for you to deliver",
+          "how long",
+          "how much time",
+          "when can you deliver",
+          "delivery time",
+          "delivery timeline",
+          "project timeline",
+          "turnaround",
+          "how many weeks",
+          "time to implement",
+          "timeline"
+        ]
+      },
+      {
+        "id": "pricing",
+        "question": "How much does it cost?",
+        "answer": "There is no fixed price here. The team scopes the workflow, integrations and support needs before giving an estimate.",
+        "aliases": [
+          "how much does it cost",
+          "how much will it cost",
+          "how much would it cost",
+          "what does it cost",
+          "how much do you charge",
+          "cost estimate",
+          "what is your pricing",
+          "how much do your services cost",
+          "can you quote",
+          "can i get a quote",
+          "price quote",
+          "pricing",
+          "price",
+          "cost",
+          "budget"
+        ]
+      },
+      {
+        "id": "prerequisites",
+        "question": "What do you need from us to scope a project?",
+        "answer": "Tell the team which task you want to improve, who handles it, which systems are involved and what outcome would make it worthwhile. No credentials or sensitive records are needed for an initial enquiry.",
+        "aliases": [
+          "what do you need from us",
+          "what should we prepare",
+          "scope a project",
+          "requirements for kick off",
+          "project prerequisites"
+        ]
+      },
+      {
+        "id": "workflow",
+        "question": "What’s a good first workflow to automate?",
+        "answer": "Look for a repeated task with clear inputs, a named owner, a safe fallback and a result you can measure. Booking requests and basic ticket triage are examples.",
+        "aliases": [
+          "first workflow",
+          "what should we automate first",
+          "choose a workflow",
+          "where to start with automation"
+        ]
+      },
+      {
+        "id": "success",
+        "question": "How do we measure whether the pilot worked?",
+        "answer": "Agree on a baseline and a few useful measures before testing. An appointment pilot could track attended appointments, how often the task is completed, and the quality of staff handoffs.",
+        "aliases": [
+          "measure whether the pilot",
+          "measure success",
+          "pilot metrics",
+          "success metrics",
+          "pilot kpi"
+        ]
+      },
+      {
+        "id": "rollout",
+        "question": "Can we start small and roll out more widely later?",
+        "answer": "Yes. Start with a team, queue or region. Review results, exceptions and approvals before deciding whether other teams are ready to use the workflow.",
+        "aliases": [
+          "start small",
+          "roll out",
+          "rollout",
+          "expand the pilot",
+          "scale after the pilot"
+        ]
+      },
+      {
+        "id": "demo",
+        "question": "Can we see an example before deciding?",
+        "answer": "The site shows an illustrative booking handoff. For an example that fits your workflow, describe the task to the team so you can discuss what would be realistic to demonstrate.",
+        "aliases": [
+          "see a demo",
+          "book a demo",
+          "demo example",
+          "see an example",
+          "show me a demo",
+          "demo"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Integrations & controls",
+    "questions": [
+      {
+        "id": "integrate",
+        "question": "Can you integrate with our existing tools?",
+        "answer": "The team can assess existing CRM, ticketing and knowledge systems. Feasibility depends on the interfaces, permissions and actions each system supports.",
+        "aliases": [
+          "what can you integrate",
+          "integrate with existing tools",
+          "existing tools",
+          "systems can you integrate",
+          "integrations",
+          "integration"
+        ]
+      },
+      {
+        "id": "crm",
+        "question": "Can the agent update our CRM?",
+        "answer": "Where the system supports it and the right permissions are available, an agent can record an outcome or booking in the CRM. Agree on permitted fields and when a person must approve a change.",
+        "aliases": [
+          "update our crm",
+          "update crm",
+          "integrate with our crm",
+          "crm integration",
+          "write to crm",
+          "sync to crm",
+          "crm"
+        ]
+      },
+      {
+        "id": "api",
+        "question": "What if one of our systems has no API?",
+        "answer": "The team can check for another supported way to exchange information or keep that step manual. A pilot can start without automating every system.",
+        "aliases": [
+          "has no api",
+          "no api",
+          "without an api",
+          "legacy system"
+        ]
+      },
+      {
+        "id": "access",
+        "question": "Can you limit what an agent can access?",
+        "answer": "Define what the agent needs to read or change, and check whether the systems can grant only those permissions. The required access is part of scoping.",
+        "aliases": [
+          "limit access",
+          "limit what an agent",
+          "restrict access",
+          "access permissions",
+          "least privilege"
+        ]
+      },
+      {
+        "id": "approval",
+        "question": "Can staff approve actions before they happen?",
+        "answer": "Yes. For example, an agent can draft an update or suggest a booking while a staff member approves the action before it is committed.",
+        "aliases": [
+          "approve actions",
+          "approval before",
+          "human approval",
+          "staff approval",
+          "review before sending"
+        ]
+      },
+      {
+        "id": "handoff",
+        "question": "Can a person take over from the agent?",
+        "answer": "Yes. Define when the workflow should hand off and where it should send the request. The receiving person can get a short summary and the information already collected.",
+        "aliases": [
+          "a person take over",
+          "talk to a human agent",
+          "human handoff",
+          "hand off to a human",
+          "handoff",
+          "human takeover",
+          "human in the loop"
+        ]
+      },
+      {
+        "id": "uncertainty",
+        "question": "What if the agent can’t answer or complete a task?",
+        "answer": "Design a fallback so the agent can say it does not know, ask for missing details or pass the task to staff. Test these cases before a wider rollout.",
+        "aliases": [
+          "cannot answer",
+          "does not know",
+          "can t answer",
+          "can t complete",
+          "gets stuck",
+          "agent fallback"
+        ]
+      },
+      {
+        "id": "readonly",
+        "question": "Can we start with a read-only assistant?",
+        "answer": "Yes. A first version can retrieve information or draft a recommendation without changing records. Add write access later only if the workflow needs it and the controls are agreed.",
+        "aliases": [
+          "read only",
+          "without changing records",
+          "no write access"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Evaluation & data",
+    "questions": [
+      {
+        "id": "eval-checks",
+        "question": "What do you test before putting an agent into production?",
+        "answer": "Test successful tasks, wrong answers, failed actions, handoffs, latency and cost on realistic examples. Include cases where the right response is to stop or ask for help.",
+        "aliases": [
+          "test before putting",
+          "test before launch",
+          "production tests",
+          "test before deployment"
+        ]
+      },
+      {
+        "id": "grounding",
+        "question": "Can answers cite their sources?",
+        "answer": "For a knowledge assistant, the team can design answers around approved documents with citations. Evaluation should check that the cited source actually supports the answer.",
+        "aliases": [
+          "cite their sources",
+          "cite sources",
+          "source citations",
+          "grounded answers"
+        ]
+      },
+      {
+        "id": "eval-data",
+        "question": "Can we use synthetic or redacted data for a pilot?",
+        "answer": "Yes, when it represents the cases you want to test. Synthetic or redacted examples are a useful starting point when real records are not needed.",
+        "aliases": [
+          "synthetic data",
+          "redacted data",
+          "sample data",
+          "test without real data"
+        ]
+      },
+      {
+        "id": "client-data",
+        "question": "How do you handle client data in a project?",
+        "answer": "Data access, storage, retention and provider use depend on the project. Discuss your requirements before sharing records so the team can assess how to meet them. Don’t put sensitive information into this widget.",
+        "aliases": [
+          "how do you handle client data",
+          "handle our data",
+          "data retention",
+          "data handling",
+          "where is data stored",
+          "data residency",
+          "train on our data",
+          "customer data"
+        ]
+      },
+      {
+        "id": "sza-privacy",
+        "question": "Are my questions to Sza sent or saved?",
+        "answer": "The FAQ matches questions in this browser. It does not send them to a server, save them in a database, or attach them to an enquiry. If you choose to contact the studio, you enter and review those details separately.",
+        "aliases": [
+          "questions to sza",
+          "my question saved",
+          "is this chat saved",
+          "is my chat stored",
+          "chat history",
+          "chat transcript"
+        ]
+      },
+      {
+        "id": "governance",
+        "question": "Can we discuss our security or compliance requirements?",
+        "answer": "Yes. Tell the team what must be met. Access controls, retention, audit needs and approvals can be reviewed during scoping. No specific certification or compliance result is assumed.",
+        "aliases": [
+          "compliance requirements",
+          "security requirements",
+          "security certification",
+          "audit requirements",
+          "soc 2",
+          "gdpr"
+        ]
+      },
+      {
+        "id": "change-tests",
+        "question": "How do we catch regressions after changing the agent?",
+        "answer": "Keep representative test cases and expected outcomes, then rerun them after changing prompts, models or integrations. Review failures before releasing the change.",
+        "aliases": [
+          "catch regressions",
+          "regression testing",
+          "after changing prompts",
+          "test after updates"
+        ]
+      },
+      {
+        "id": "reduce-wrong",
+        "question": "How do you reduce wrong answers?",
+        "answer": "Use approved sources, test common and difficult questions, and give the assistant a route to say it does not know. Review failures and improve the workflow based on what went wrong.",
+        "aliases": [
+          "reduce wrong answers",
+          "prevent hallucinations",
+          "hallucinations",
+          "confidently wrong"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Working with TheBreakPoint",
+    "questions": [
+      {
+        "id": "enterprise",
+        "question": "Who are your services for?",
+        "answer": "The studio’s AI work focuses on enterprise teams with a specific workflow to improve, such as customer operations, sales, shared services or document review.",
+        "aliases": [
+          "who are your services for",
+          "who do you work with",
+          "large enterprises",
+          "small businesses",
+          "enterprise only"
+        ]
+      },
+      {
+        "id": "overview",
+        "question": "What services does TheBreakPoint offer?",
+        "answer": "The studio covers WhatsApp and voice agents, contact-center copilots, multichannel customer service, IT and shared services, document review, knowledge assistants, and AI evaluation. Browse AI services for details.",
+        "aliases": [
+          "what services do you offer",
+          "what services do we offer",
+          "what can you do",
+          "what do you do",
+          "what does the breakpoint do",
+          "what does thebreakpoint do",
+          "your services",
+          "services"
+        ]
+      },
+      {
+        "id": "existing",
+        "question": "Do we need to replace our current AI or build from scratch?",
+        "answer": "Not necessarily. The team can start by assessing the current assistant or workflow and identifying what to keep, improve or replace.",
+        "aliases": [
+          "build from scratch",
+          "replace our current ai",
+          "improve what we already have",
+          "replace our tools"
+        ]
+      },
+      {
+        "id": "industry",
+        "question": "Is this limited to a particular industry?",
+        "answer": "The services are organized around workflows rather than industries. The fit depends on the task, systems, access and any sector-specific requirements you need to meet.",
+        "aliases": [
+          "particular industry",
+          "which industries",
+          "industry specific",
+          "what industries"
+        ]
+      },
+      {
+        "id": "support",
+        "question": "Can we discuss ongoing support after launch?",
+        "answer": "Yes. Discuss who owns review, monitoring, updates and issue response during scoping. Any ongoing support or service levels would need to be agreed for the project.",
+        "aliases": [
+          "ongoing support",
+          "support after launch",
+          "post launch support",
+          "maintenance agreement",
+          "service levels",
+          "sla"
+        ]
+      },
+      {
+        "id": "sza",
+        "question": "Is Sza a live person or a generative AI chatbot?",
+        "answer": "Neither. Sza gives prepared studio answers in this browser. Choose “Contact the team” if you want to leave an enquiry for the studio team.",
+        "aliases": [
+          "is sza ai",
+          "are you a real person",
+          "are you human",
+          "are you a chatbot",
+          "generative ai chatbot",
+          "what is sza"
+        ]
+      },
+      {
+        "id": "contact",
+        "question": "How can I contact the team?",
+        "answer": "Choose “Contact the team” to open a separate enquiry form. You can review your details before saving them for the studio team. Sza never adds your FAQ question to it.",
+        "aliases": [
+          "contact the team",
+          "how can i contact",
+          "speak to the team",
+          "talk to someone at the studio",
+          "talk to a human",
+          "talk to someone",
+          "email address",
+          "contact"
+        ]
+      },
+      {
+        "id": "services-fit",
+        "question": "Can we discuss a workflow that isn’t listed?",
+        "answer": "Yes. Describe the business task and the result you want without sharing sensitive details. The team can assess whether it fits what the studio does.",
+        "aliases": [
+          "not listed",
+          "unlisted workflow",
+          "custom workflow",
+          "different workflow"
+        ]
+      }
+    ]
+  }
+]
