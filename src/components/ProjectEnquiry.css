@@ -1,0 +1,117 @@
+.enquiry {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 7%;
+  padding-block: clamp(64px, 8vw, 140px);
+}
+.enquiry h1 {
+  font: 460 clamp(68px, 7.4vw, 126px)/1 var(--serif);
+  margin: 30px 0 14px;
+  letter-spacing: -0.055em;
+}
+.enquiry em,
+.enquiry header a {
+  color: var(--bp-blue);
+}
+.enquiry header p:not(.eyeline) {
+  font-size: clamp(18px, 1.55vw, 24px);
+  max-width: 34ch;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+.contact-icons {
+  display: flex;
+  gap: 14px;
+}
+.contact-icons a {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #1949ae55;
+  background: #ffffff75;
+  border-radius: 50%;
+}
+.enquiry .contact-icons a:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--bp-blue);
+}
+.enquiry button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 46px;
+  font-weight: 550;
+}
+.enquiry a:hover,
+.enquiry form a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.enquiry form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--bp-edge);
+  padding-top: 28px;
+}
+.enquiry .wide {
+  grid-column: 1/-1;
+}
+.enquiry label {
+  font-weight: 550;
+}
+.enquiry input,
+.enquiry textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: 1px solid #17376a55;
+  border-radius: 5px;
+  background: #ffffffb3;
+  font: 400 16px/1.5 var(--bp-sans);
+  color: var(--bp-text);
+}
+.enquiry textarea {
+  resize: vertical;
+}
+.enquiry ::placeholder {
+  color: #586983;
+}
+.enquiry form p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--bp-muted);
+}
+.enquiry button {
+  color: white;
+  background: #163e98;
+  padding: 14px 20px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.enquiry button:hover {
+  background: #102450;
+}
+.enquiry button:disabled {
+  opacity: 0.7;
+}
+@media (max-width: 800px) {
+  .enquiry {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-block: 48px 82px;
+  }
+}
+@media (max-width: 540px) {
+  .enquiry form {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .enquiry header a {
+    font-size: 15px;
+    gap: 7px;
+  }
+}

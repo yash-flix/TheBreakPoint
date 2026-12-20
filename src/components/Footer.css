@@ -1,0 +1,122 @@
+.observatory {
+  --bp-blue: #1949ad;
+  background: var(--ivory, #faf3e5);
+  color: #102450;
+  font:
+    400 15px/1.55 'Instrument Sans Variable',
+    sans-serif;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr auto;
+  gap: 36px;
+  padding-block: clamp(50px, 6vw, 100px) 42px;
+}
+.footer-enquiry,
+.footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-name {
+  display: block;
+  width: clamp(62px, 5.5vw, 90px);
+}
+.footer-name span {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+}
+.footer-name img {
+  position: absolute;
+  max-width: none;
+  width: 309%;
+  left: -106%;
+  top: -53%;
+  filter: brightness(0) saturate(100%) invert(17%) sepia(74%) saturate(3391%)
+    hue-rotate(219deg);
+}
+.footer-columns p {
+  margin: 14px 0 22px;
+}
+.footer-enquiry {
+  color: #1643a5;
+  font-weight: 600;
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+}
+.footer-columns nav {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+}
+.footer-columns h2 {
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.observatory a:hover {
+  color: #124dcc;
+}
+.observatory nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  font-size: 14px;
+}
+.observatory-art {
+  display: block;
+  width: 100%;
+  height: max(210px, 33.33vw);
+  object-fit: cover;
+  object-position: right bottom;
+  mask-image: linear-gradient(transparent, black 7%);
+}
+@media (max-width: 1000px) {
+  .footer-columns {
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .footer-columns > div {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 680px) {
+  .footer-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+    padding-block: 36px 20px;
+  }
+  .footer-columns p {
+    margin: 10px 0;
+  }
+  .footer-columns nav:last-child {
+    grid-column: 1 / -1;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0 14px;
+  }
+  .footer-columns nav:last-child h2 {
+    width: 100%;
+    margin: 0;
+  }
+  .footer-columns nav {
+    gap: 4px;
+  }
+  .footer-columns nav a {
+    padding-block: 5px;
+  }
+  .footer-meta {
+    font-size: 12px;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .footer-meta a {
+    gap: 4px;
+  }
+}

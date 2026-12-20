@@ -1,0 +1,336 @@
+.sza {
+  position: fixed;
+  z-index: 60;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  font-family: var(--bp-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #edf3ff;
+}
+.sza button {
+  cursor: pointer;
+  font: inherit;
+}
+.sza button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.sza-launcher {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 0 3px 2px;
+  border-radius: 18px;
+  color: #e4edff;
+  isolation: isolate;
+}
+.sza-launcher img {
+  display: block;
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 7px 11px #05070cbd);
+}
+.sza-launcher span {
+  min-width: 68px;
+  padding: 3px 8px;
+  background: #101827;
+  border: 1px solid #435872;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+  box-shadow: 0 5px 12px #02061070;
+}
+.sza-launcher::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 35px;
+  width: 60px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ff8d31;
+  opacity: 0.16;
+  filter: blur(17px);
+}
+.sza-launcher:hover span,
+.sza-launcher:focus-visible span {
+  border-color: #ffbd88;
+  color: #fff4e7;
+}
+.sza-launcher:focus-visible {
+  outline: 2px solid #a9caff;
+  outline-offset: 3px;
+}
+.sza {
+  font-family: var(--bp-display);
+  --bp-blue: #4876de;
+}
+.sza-panel {
+  width: min(390px, calc(100vw - 32px - env(safe-area-inset-right)));
+  height: min(
+    540px,
+    calc(100dvh - 48px - env(safe-area-inset-bottom) - env(safe-area-inset-top))
+  );
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fffdf8;
+  color: #122953;
+  border: 1px solid #14295530;
+  box-shadow:
+    0 18px 72px #071c483d,
+    0 4px 14px #06133722;
+}
+.sza-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 15px;
+  background: #102450;
+  color: white;
+}
+.sza-head img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #284577;
+  image-rendering: pixelated;
+  margin-right: 5px;
+}
+.sza-head div {
+  flex: 1;
+}
+.sza-head strong {
+  display: block;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.sza-head span {
+  font-size: 12px;
+  color: #c6d9fa;
+}
+.sza-icon,
+.sza-ask button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.sza-icon:hover {
+  background: #ffffff21;
+}
+.sza-body {
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.sza-log {
+  background:
+    url('../assets/studio-grain.svg'), linear-gradient(#e8effc, #fbf5e9);
+  outline-offset: -4px !important;
+}
+.sza-bubble {
+  background: #fff;
+  border: 1px solid #1b366713;
+  box-shadow: 0 2px 4px #10245009;
+  font-size: 15px;
+  line-height: 1.48;
+  padding: 11px 15px;
+  width: fit-content;
+  max-width: 89%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border-radius: 16px 16px 16px 4px;
+}
+.sza-bubble + .sza-bubble,
+.sza-turn {
+  margin-top: 10px;
+}
+.sza-user {
+  background: #1949ae;
+  color: white;
+  margin-left: auto;
+  border-radius: 16px 16px 4px 16px;
+}
+.sza-foot {
+  padding: 12px 14px;
+  background: #fffdf9;
+  border-top: 1px solid #23395619;
+}
+.sza-foot div,
+.sza-ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sza-foot div {
+  margin: 9px 4px 0;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.sza-foot small {
+  font-size: inherit;
+  color: #59677e;
+}
+.sza-foot div :is(a, button) {
+  color: #1643a5;
+  font-weight: 600;
+}
+.sza-foot div :is(a, button):hover {
+  text-decoration: underline;
+}
+.sza-ask {
+  background: #fff;
+  border: 1px solid #c2cee0;
+  border-radius: 26px;
+  padding: 5px;
+}
+.sza-ask:focus-within {
+  border-color: #4266b1;
+  box-shadow: 0 0 0 3px #1949ae10;
+}
+.sza-ask input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  padding-left: 11px;
+  outline: none !important;
+}
+.sza-ask input::placeholder {
+  color: #6b7890;
+}
+.sza-ask button,
+.sza-primary {
+  color: white;
+  background: #1949ae;
+}
+.sza-back,
+.sza-primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sza-back,
+.sza-secondary {
+  color: #17429d;
+}
+.sza-body h2 {
+  font: 500 29px/1.1 var(--serif, serif);
+  letter-spacing: -0.03em;
+  margin: 18px 0 10px;
+  outline: none !important;
+}
+.sza-form,
+.sza-review {
+  display: grid;
+  gap: 12px;
+}
+.sza-form label:not([hidden]) {
+  display: grid;
+  gap: 5px;
+  font-weight: 550;
+}
+.sza-form input,
+.sza-form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #bcc9df;
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 16px;
+  font-weight: 400;
+  resize: vertical;
+}
+.sza-review {
+  padding: 14px;
+  background: #edf3ff;
+  border-radius: 10px;
+  margin-block: 16px;
+}
+.sza-review dt {
+  font-size: 12px;
+  color: #516587;
+}
+.sza-review dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sza-primary,
+.sza-secondary {
+  width: 100%;
+  min-height: 42px;
+  justify-content: center;
+  border-radius: 9px;
+}
+.sza-primary:hover,
+.sza-ask button:enabled:hover {
+  background: #102450;
+}
+.sza-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .sza {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    right: 12px;
+  }
+  .sza-panel {
+    width: calc(100vw - 24px);
+    max-width: 390px;
+  }
+  .sza-launcher img {
+    width: 70px;
+    height: 70px;
+  }
+  .sza-head {
+    padding: 11px;
+  }
+  .sza-body {
+    padding: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sza-launcher img,
+  .sza-icon,
+  .sza-ask button {
+    transition:
+      transform 0.2s,
+      background-color 0.2s;
+  }
+  .sza-launcher:is(:hover, :focus-visible) img {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+  .sza-panel {
+    animation: sza-arrive 0.22s ease-out;
+  }
+  .sza-turn p {
+    animation: sza-arrive 0.2s ease-out backwards;
+  }
+  .sza-turn p + p {
+    animation-delay: 0.12s;
+  }
+  @keyframes sza-arrive {
+    from {
+      transform: translateY(7px);
+      opacity: 0;
+    }
+  }
+}
