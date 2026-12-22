@@ -1,0 +1,96 @@
+.bp-reading-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bp-scroll-reveal {
+    animation: bp-enter-content 480ms cubic-bezier(.17, .75, .26, 1) var(--bp-reveal-delay, 0ms) backwards;
+  }
+
+  @keyframes bp-enter-content {
+    from { opacity: .55; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .bp-reading-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      z-index: 51;
+      background: var(--bp-blue, #a9caff);
+      pointer-events: none;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: bp-read-article auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes bp-read-article { to { transform: scaleX(1); } }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio :is(.introduction > div, .service-cover > div, .journal > header,
+    .reading header, .enquiry header, .bp-page-head) {
+    animation: bp-enter-content 420ms cubic-bezier(.17,.75,.26,1);
+  }
+
+  .studio .engineering-loop,
+  .observatory-art.bp-scroll-reveal {
+    animation: studio-fade 650ms ease-out;
+  }
+  @keyframes studio-fade { from { opacity: .55 } }
+
+  .studio :is(.bp-header nav a, .observatory a, .stories h2, .guide-option,
+    .engineering-loop button, .studio-home summary, .enquiry button, .bp-button) {
+    transition: color 180ms ease, background-color 180ms ease,
+      border-color 180ms ease, translate 200ms ease;
+  }
+  .studio :is(.bp-button, .guide-option, .guide-heading a, .guide-detail a,
+    .stories span, .intro-links a, .footer-enquiry, .footer-meta a,
+    .engineering-loop button, .enquiry button) svg {
+    transition: translate 200ms ease, opacity 180ms ease, transform 220ms ease;
+  }
+  .studio :is(.bp-button, .enquiry button, .contact-icons a, .engineering-loop button):active {
+    translate: 0 1px;
+  }
+  .enquiry :is(input, textarea) {
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+  .enquiry :is(input, textarea):focus {
+    background-color: white;
+    border-color: var(--bp-blue);
+  }
+  @media (max-width: 680px) {
+    .studio .bp-header nav[data-open='true'] {
+      animation: bp-enter-content 190ms ease-out;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .studio :is(.bp-button, .guide-heading a, .guide-detail a, .stories a,
+      .footer-enquiry, .enquiry button):hover .lucide-arrow-up-right {
+      translate: 2px -2px;
+    }
+    .studio .intro-links a:hover .lucide-arrow-down { translate: 0 3px }
+    .studio .footer-meta a:hover svg { translate: 0 -3px }
+    .studio .engineering-loop button:first-of-type:hover svg { translate: -2px 0 }
+    .studio .engineering-loop button:last-of-type:hover svg,
+    .studio .guide-option:hover .lucide-arrow-right { translate: 3px 0 }
+    .studio .contact-icons a:hover:not(:active) { translate: 0 -3px }
+    .studio .guide-option:hover { background-color: #1741a709 }
+    .observatory nav a:hover { translate: 2px 0 }
+    @media (min-width: 801px) {
+      .studio .bp-header nav a:not(.active)::after {
+        content: '';
+        display: block;
+        height: 2px;
+        background: var(--bp-blue);
+        transform: translateY(6px) scaleX(0);
+        transform-origin: left;
+        transition: transform 220ms ease;
+      }
+      .studio .bp-header nav a:not(.active):is(:hover, :focus-visible)::after {
+        transform: translateY(6px) scaleX(1);
+      }
+    }
+  }
+}

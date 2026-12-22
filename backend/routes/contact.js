@@ -142,52 +142,6 @@ router.post('/', async (req, res) => {
     }
 });
 
-// @route   GET api/contact
-// @desc    Get all contact submissions (for verification)
-// @access  Public
-router.get('/', async (req, res) => {
-    try {
-        const contacts = await Contact.find().sort({ createdAt: -1 });
-        console.log(`📋 Retrieved ${contacts.length} contact submissions from MongoDB Atlas`);
-        res.json({ 
-            success: true,
-            count: contacts.length,
-            data: contacts 
-        });
-    } catch (err) {
-        console.error('❌ Error fetching contacts:', err);
-        res.status(500).json({ 
-            success: false,
-            msg: 'Server Error', 
-            error: err.message 
-        });
-    }
-});
-
-// @route   GET api/contact/:id
-// @desc    Get a single contact submission by ID
-// @access  Public
-router.get('/:id', async (req, res) => {
-    try {
-        const contact = await Contact.findById(req.params.id);
-        if (!contact) {
-            return res.status(404).json({ 
-                success: false,
-                msg: 'Contact not found' 
-            });
-        }
-        res.json({ 
-            success: true,
-            data: contact 
-        });
-    } catch (err) {
-        console.error('❌ Error fetching contact:', err);
-        res.status(500).json({ 
-            success: false,
-            msg: 'Server Error', 
-            error: err.message 
-        });
-    }
-});
+// Submissions are read through GET api/admin/contacts, which requires an admin login.
 
 module.exports = router;
