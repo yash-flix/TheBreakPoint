@@ -90,6 +90,9 @@ def parse_supplement(path: Path) -> list[Chunk]:
     return [Chunk(None, "About Sza", h.strip(), " ".join(b.split())) for h, _, b in parts]
 
 
+PDF_NAME = "knowledge-base.pdf"  # private, so git-ignored
+
+
 def load_chunks(data_dir: Path) -> list[Chunk]:
-    chunks = apply_exclusions(parse_pdf(data_dir / "knowledge-base.pdf"))
+    chunks = apply_exclusions(parse_pdf(data_dir / PDF_NAME))
     return chunks + parse_supplement(data_dir / "supplement.md")

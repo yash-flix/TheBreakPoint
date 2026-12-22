@@ -41,10 +41,17 @@ chosen by the key's prefix (`gsk_` Groq, `xai-` xAI), whichever variable it is i
 The website uses the service when `VITE_SZA_CHAT_ENDPOINT` is set, for example
 `http://localhost:8000/chat` in `.env.local`. Without it, Sza uses the prepared FAQ.
 
+## The PDF is not in git
+
+This repository is public, so `data/knowledge-base.pdf` is git-ignored: keep your own copy
+there. A deployed service has no PDF and answers from the chunks in its database. Load them
+from a machine that has the PDF, using the hosted database's external URL:
+`DATABASE_URL=postgresql://... uv run python -m app.ingest`
+
 ## Change what Sza knows
 
-Replace the PDF or edit `data/supplement.md`, then restart (or run
-`uv run python -m app.ingest`). `chunking.EXCLUDED` lists sections kept out of search: bot
+Replace the PDF or edit `data/supplement.md`, then load it again with
+`uv run python -m app.ingest`. `chunking.EXCLUDED` lists sections kept out of search: bot
 instructions, and statements about the old Sza that are no longer true, such as chats not
 being saved. Ingestion stops if one of those sections can't be found, so that a new PDF
 gets reviewed first.

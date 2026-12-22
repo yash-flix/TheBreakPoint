@@ -2,11 +2,17 @@ import pytest
 from langchain_core.messages import AIMessage, HumanMessage
 
 from app import llm
-from app.chunking import apply_exclusions, load_chunks
+from app.chunking import PDF_NAME, apply_exclusions, load_chunks
 from app.config import ROOT, settings
 from app.retrieval import fuse
 
 
+needs_pdf = pytest.mark.skipif(
+    not (ROOT / "data" / PDF_NAME).exists(), reason="the knowledge base PDF is not in git"
+)
+
+
+@needs_pdf
 def test_faq_question_stays_with_its_answer():
     chunk = next(c for c in load_chunks(ROOT / "data") if c.heading == "How much does it cost?")
     assert chunk.page == 17
@@ -16,12 +22,14 @@ def test_faq_question_stays_with_its_answer():
     )
 
 
+@needs_pdf
 def test_statements_about_the_old_sza_are_not_searchable():
     text = " ".join(c.text for c in load_chunks(ROOT / "data"))
     for stale in ("rules-based website guide", "matched in your browser", "not sent or saved", "PR #13"):
         assert stale not in text
 
 
+@needs_pdf
 def test_changed_pdf_fails_instead_of_leaking_excluded_sections():
     with pytest.raises(ValueError):
         apply_exclusions(load_chunks(ROOT / "data"))

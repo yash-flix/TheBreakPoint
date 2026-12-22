@@ -3,7 +3,7 @@
 import hashlib
 import sys
 
-from .chunking import load_chunks
+from .chunking import PDF_NAME, load_chunks
 from .config import ROOT, settings
 from .db import open_db, pool
 from .models import embedder
@@ -12,6 +12,9 @@ SOURCE = "knowledge-base"
 
 
 def ingest(force: bool = False) -> str:
+    if not (ROOT / "data" / PDF_NAME).exists():
+        return f"No {PDF_NAME} here, so using the chunks already in the database."
+
     chunks = load_chunks(ROOT / "data")
     fingerprint = hashlib.sha256(
         "\0".join([settings.embed_model, *(f"{c.page}|{c.text}" for c in chunks)]).encode()
