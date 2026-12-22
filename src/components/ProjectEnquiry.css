@@ -85,6 +85,13 @@
   line-height: 1.6;
   color: var(--bp-muted);
 }
+.enquiry [aria-invalid='true'] {
+  border-color: #b3261e;
+}
+.enquiry form .field-error {
+  margin-top: 6px;
+  color: #b3261e;
+}
 .enquiry button {
   color: white;
   background: #163e98;

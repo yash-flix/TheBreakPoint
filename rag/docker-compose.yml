@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: sza-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sza
+      POSTGRES_PASSWORD: sza_local_dev
+      POSTGRES_DB: sza
+    ports:
+      # Local machine only. 5433 avoids clashing with other Postgres containers.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - sza_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sza -d sza"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  sza_pgdata:

@@ -11,13 +11,49 @@ import {
 import { Link } from 'react-router-dom';
 import avatar from '../assets/sza-avatar.png';
 import './SzaChat.css';
+import { emailError, isEmail } from './email';
 import { matchFaq, matchIntent } from './szaFaq';
 import { playChime } from './szaSound';
 
 const endpoint = String(import.meta.env.VITE_SZA_CONTACT_ENDPOINT || '').trim();
+// With no chat endpoint, Sza answers from the prepared FAQ in the browser.
+const chatEndpoint = String(import.meta.env.VITE_SZA_CHAT_ENDPOINT || '').trim();
+const unavailable =
+  'I can’t answer right now. Please try again in a moment, or email thebreakpoint.inc@gmail.com.';
 const blank = { name: '', email: '', message: '', website: '' };
 type Stage = 'chat' | 'form' | 'review' | 'done';
-type Turn = { question: string; reply: string };
+type Turn = { question: string; reply: string | null };
+type Chat = { id: string; turns: Turn[] };
+
+const chatKey = 'sza-chat';
+// Sza remounts on every page change, so the conversation lives in the tab's storage.
+function loadChat(): Chat {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(chatKey) || '');
+    if (saved?.id && Array.isArray(saved.turns)) return saved;
+  } catch {
+    /* Start a new conversation. */
+  }
+  return { id: crypto.randomUUID(), turns: [] };
+}
+
+async function askSza(id: string, message: string) {
+  try {
+    const response = await fetch(chatEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: id, message }),
+      credentials: 'omit',
+      signal: AbortSignal.timeout(60000),
+    });
+    if (response.status === 429)
+      return 'That’s a lot of messages at once. Please wait a minute and try again.';
+    if (!response.ok) return unavailable;
+    return String((await response.json()).answer || unavailable);
+  } catch {
+    return unavailable;
+  }
+}
 
 function replyTo(text: string, previousQuestion = '') {
   if (/^(hi|hello|hey|hiya|yo|namaste|good (morning|afternoon|evening))( there| sza)?[!?.\s]*$/i.test(text.trim()))
@@ -93,9 +129,12 @@ export default function SzaChat({ preview }: { preview: boolean }) {
     }
   });
   const [stage, setStage] = useState<Stage>('chat');
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const [chat] = useState(loadChat);
+  const [turns, setTurns] = useState<Turn[]>(chat.turns);
+  const thinking = turns.at(-1)?.reply === null;
   const [query, setQuery] = useState('');
   const [details, setDetails] = useState(blank);
+  const [badEmail, setBadEmail] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
@@ -110,6 +149,15 @@ export default function SzaChat({ preview }: { preview: boolean }) {
   }, [open, stage]);
 
   useEffect(() => {
+    try {
+      const answered = turns.filter(({ reply }) => reply !== null);
+      sessionStorage.setItem(chatKey, JSON.stringify({ id: chat.id, turns: answered }));
+    } catch {
+      /* This page only. */
+    }
+  }, [chat.id, turns]);
+
+  useEffect(() => {
     const log = history.current;
     if (log) log.scrollTop = log.scrollHeight;
   }, [turns, open, stage]);
@@ -117,6 +165,7 @@ export default function SzaChat({ preview }: { preview: boolean }) {
   function back() {
     setStage('chat');
     setDetails(blank);
+    setBadEmail(false);
     setError(false);
   }
   function close() {
@@ -127,16 +176,20 @@ export default function SzaChat({ preview }: { preview: boolean }) {
       launcher.current?.focus({ preventScroll: true }),
     );
   }
-  function ask(event: FormEvent) {
+  async function ask(event: FormEvent) {
     event.preventDefault();
     const question = query.trim();
-    if (!question) return;
-    setTurns((previous) => [
-      ...previous,
-      { question, reply: replyTo(question, previous.at(-1)?.question ?? '') },
-    ]);
+    if (!question || thinking) return;
     setQuery('');
     input.current?.focus({ preventScroll: true });
+    if (!chatEndpoint) {
+      const reply = replyTo(question, turns.at(-1)?.question ?? '');
+      setTurns([...turns, { question, reply }]);
+      return;
+    }
+    setTurns([...turns, { question, reply: null }]);
+    const reply = await askSza(chat.id, question);
+    setTurns([...turns, { question, reply }]);
   }
   function toggleSound() {
     setMuted(!muted);
@@ -240,7 +293,7 @@ export default function SzaChat({ preview }: { preview: boolean }) {
                     </p>
                     <p className="sza-bubble">
                       <span className="sza-sr">Sza: </span>
-                      {reply}
+                      {reply ?? <span className="sza-thinking">Thinking…</span>}
                     </p>
                   </div>
                 ))}
@@ -256,12 +309,16 @@ export default function SzaChat({ preview }: { preview: boolean }) {
                     autoComplete="off"
                     onChange={(e) => setQuery(e.target.value)}
                   />
-                  <button disabled={!query.trim()} aria-label="Send message">
+                  <button disabled={!query.trim() || thinking} aria-label="Send message">
                     <ArrowUp size={20} />
                   </button>
                 </form>
                 <div>
-                  <small>Prepared answers · Private chat</small>
+                  <small>
+                    {chatEndpoint
+                      ? 'AI answers, saved for a limited time. Don’t share private details.'
+                      : 'Prepared answers · Private chat'}
+                  </small>
                   {!preview && !endpoint ? (
                     <Link to="/contact">Contact the team</Link>
                   ) : (
@@ -298,6 +355,13 @@ export default function SzaChat({ preview }: { preview: boolean }) {
                     className="sza-form"
                     onSubmit={(e) => {
                       e.preventDefault();
+                      if (!isEmail(details.email)) {
+                        setBadEmail(true);
+                        e.currentTarget
+                          .querySelector<HTMLInputElement>('[name=email]')
+                          ?.focus();
+                        return;
+                      }
                       setDetails({
                         name: details.name.trim(),
                         email: details.email.trim(),
@@ -329,16 +393,38 @@ export default function SzaChat({ preview }: { preview: boolean }) {
                     <label>
                       Work email
                       <input
-                        type="email"
+                        name="email"
+                        inputMode="email"
+                        autoCapitalize="none"
+                        spellCheck={false}
                         autoComplete="email"
                         required
                         maxLength={254}
+                        aria-invalid={badEmail}
+                        aria-describedby={
+                          badEmail ? 'sza-email-error' : undefined
+                        }
                         value={details.email}
-                        onChange={(e) =>
-                          setDetails({ ...details, email: e.target.value })
+                        onChange={(e) => {
+                          setDetails({ ...details, email: e.target.value });
+                          if (isEmail(e.target.value)) setBadEmail(false);
+                        }}
+                        onBlur={(e) =>
+                          setBadEmail(
+                            !!e.target.value.trim() && !isEmail(e.target.value),
+                          )
                         }
                       />
                     </label>
+                    {badEmail && (
+                      <p
+                        id="sza-email-error"
+                        className="sza-field-error"
+                        role="alert"
+                      >
+                        {emailError}
+                      </p>
+                    )}
                     <label>
                       Short enquiry
                       <textarea

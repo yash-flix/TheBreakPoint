@@ -1,0 +1,25 @@
+[project]
+name = "sza-rag"
+version = "0.1.0"
+description = "Retrieval-augmented backend for Sza, TheBreakPoint's website assistant"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic-settings",
+  "langgraph",
+  "langchain-google-genai",
+  "langchain-openai",
+  "psycopg[binary,pool]",
+  "pgvector",
+  "fastembed",
+  "rank-bm25",
+  "snowballstemmer",
+  "pdfplumber",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

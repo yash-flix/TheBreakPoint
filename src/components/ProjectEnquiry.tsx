@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './ProjectEnquiry.css';
+import { emailError, isEmail } from './email';
 
 const whatsapp = 'https://wa.me/918329761217';
 const api =
@@ -18,6 +19,7 @@ export default function ProjectEnquiry({
   const [status, setStatus] = useState<'idle' | 'pending' | 'sent' | 'failed'>(
     'idle',
   );
+  const [badEmail, setBadEmail] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,6 +30,11 @@ export default function ProjectEnquiry({
     const message = value('message');
     const reply = value('email');
     const subject = value('subject');
+    if (!isEmail(reply)) {
+      setBadEmail(true);
+      form.querySelector<HTMLInputElement>('[name=email]')?.focus();
+      return;
+    }
     if (preview) {
       const text = [
         `Hi TheBreakPoint, I’m ${name}.`,
@@ -100,16 +107,35 @@ export default function ProjectEnquiry({
             maxLength={80}
           />
         </label>
-        <label>
-          Work email
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-            maxLength={150}
-          />
-        </label>
+        <div>
+          <label>
+            Work email
+            <input
+              name="email"
+              inputMode="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              autoComplete="email"
+              required
+              maxLength={150}
+              aria-invalid={badEmail}
+              aria-describedby={badEmail ? 'enquiry-email-error' : undefined}
+              onChange={(e) => {
+                if (isEmail(e.target.value)) setBadEmail(false);
+              }}
+              onBlur={(e) =>
+                setBadEmail(
+                  !!e.target.value.trim() && !isEmail(e.target.value),
+                )
+              }
+            />
+          </label>
+          {badEmail && (
+            <p id="enquiry-email-error" className="field-error" role="alert">
+              {emailError}
+            </p>
+          )}
+        </div>
         {!preview && (
           <label className="wide">
             Phone number
