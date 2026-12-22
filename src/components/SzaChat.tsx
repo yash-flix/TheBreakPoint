@@ -17,7 +17,10 @@ import { playChime } from './szaSound';
 
 const endpoint = String(import.meta.env.VITE_SZA_CONTACT_ENDPOINT || '').trim();
 // With no chat endpoint, Sza answers from the prepared FAQ in the browser.
-const chatEndpoint = String(import.meta.env.VITE_SZA_CHAT_ENDPOINT || '').trim();
+const chatEndpoint = String(
+  import.meta.env.VITE_SZA_CHAT_ENDPOINT ??
+    (import.meta.env.PROD ? 'https://sza-rag.onrender.com/chat' : ''),
+).trim();
 const unavailable =
   'I can’t answer right now. Please try again in a moment, or email thebreakpoint.inc@gmail.com.';
 const blank = { name: '', email: '', message: '', website: '' };
@@ -44,7 +47,7 @@ async function askSza(id: string, message: string) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ session_id: id, message }),
       credentials: 'omit',
-      signal: AbortSignal.timeout(60000),
+      signal: AbortSignal.timeout(90000),
     });
     if (response.status === 429)
       return 'That’s a lot of messages at once. Please wait a minute and try again.';
@@ -141,6 +144,12 @@ export default function SzaChat({ preview }: { preview: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   const history = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+
+  // The chat service sleeps when idle, so wake it before the first question.
+  useEffect(() => {
+    if (open && chatEndpoint)
+      fetch(new URL('/health', chatEndpoint)).catch(() => {});
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;

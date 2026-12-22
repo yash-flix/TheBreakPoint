@@ -39,14 +39,15 @@ If the keys are already in another file, skip the first step and pass that file 
 chosen by the key's prefix (`gsk_` Groq, `xai-` xAI), whichever variable it is in.
 
 The website uses the service when `VITE_SZA_CHAT_ENDPOINT` is set, for example
-`http://localhost:8000/chat` in `.env.local`. Without it, Sza uses the prepared FAQ.
+`http://localhost:8000/chat` in `.env.local`. Production builds default to the service on
+Render; set the variable to an empty value to go back to the prepared FAQ.
 
 ## The PDF is not in git
 
 This repository is public, so `data/knowledge-base.pdf` is git-ignored: keep your own copy
 there. A deployed service has no PDF and answers from the chunks in its database. Load them
-from a machine that has the PDF, using the hosted database's external URL:
-`DATABASE_URL=postgresql://... uv run python -m app.ingest`
+from a machine that has the PDF, and whose IP address the database allows, with
+`uv run python render_setup.py path/to/.env`. It also sets the API keys and redeploys.
 
 ## Change what Sza knows
 
