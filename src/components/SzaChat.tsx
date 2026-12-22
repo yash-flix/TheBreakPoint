@@ -11,7 +11,7 @@ import {
 import { Link } from 'react-router-dom';
 import avatar from '../assets/sza-avatar.png';
 import './SzaChat.css';
-import { emailError, isEmail } from './email';
+import { emailError, isEmail } from './validation';
 import { matchFaq, matchIntent } from './szaFaq';
 import { playChime } from './szaSound';
 
@@ -450,7 +450,11 @@ export default function SzaChat({ preview }: { preview: boolean }) {
                     </label>
                     <button
                       className="sza-primary"
-                      disabled={!details.name.trim() || !details.message.trim()}
+                      disabled={
+                        !details.name.trim() ||
+                        !details.message.trim() ||
+                        !isEmail(details.email)
+                      }
                     >
                       Review enquiry <ArrowRight size={15} />
                     </button>

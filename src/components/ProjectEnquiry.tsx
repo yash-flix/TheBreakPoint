@@ -2,12 +2,22 @@ import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './ProjectEnquiry.css';
-import { emailError, isEmail } from './email';
+import { emailError, isEmail, isPhone, phoneError } from './validation';
 
 const whatsapp = 'https://wa.me/918329761217';
 const api =
   import.meta.env.VITE_API_BASE_URL ||
   'https://thebreakpoint-dttn.onrender.com/api';
+
+function isComplete(form: HTMLFormElement) {
+  const fields = new FormData(form);
+  return [...fields].every(([key, field]) => {
+    const value = String(field).trim();
+    if (key === 'email') return isEmail(value);
+    if (key === 'contact') return isPhone(value);
+    return value !== '';
+  });
+}
 
 export default function ProjectEnquiry({
   preview,
@@ -20,6 +30,8 @@ export default function ProjectEnquiry({
     'idle',
   );
   const [badEmail, setBadEmail] = useState(false);
+  const [badPhone, setBadPhone] = useState(false);
+  const [ready, setReady] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,11 +42,7 @@ export default function ProjectEnquiry({
     const message = value('message');
     const reply = value('email');
     const subject = value('subject');
-    if (!isEmail(reply)) {
-      setBadEmail(true);
-      form.querySelector<HTMLInputElement>('[name=email]')?.focus();
-      return;
-    }
+    if (!isComplete(form)) return;
     if (preview) {
       const text = [
         `Hi TheBreakPoint, I’m ${name}.`,
@@ -61,6 +69,7 @@ export default function ProjectEnquiry({
       });
       if (!response.ok || !(await response.json()).success) throw new Error();
       form.reset();
+      setReady(false);
       setStatus('sent');
     } catch {
       setStatus('failed');
@@ -93,7 +102,8 @@ export default function ProjectEnquiry({
       </header>
       <form
         onSubmit={submit}
-        onChange={() => {
+        onChange={(event) => {
+          setReady(isComplete(event.currentTarget));
           if (status !== 'pending') setStatus('idle');
         }}
       >
@@ -137,17 +147,33 @@ export default function ProjectEnquiry({
           )}
         </div>
         {!preview && (
-          <label className="wide">
-            Phone number
-            <input
-              type="tel"
-              name="contact"
-              autoComplete="tel"
-              required
-              pattern=".*[0-9].*"
-              maxLength={25}
-            />
-          </label>
+          <div className="wide">
+            <label>
+              Phone number
+              <input
+                type="tel"
+                name="contact"
+                autoComplete="tel"
+                required
+                maxLength={25}
+                aria-invalid={badPhone}
+                aria-describedby={badPhone ? 'enquiry-phone-error' : undefined}
+                onChange={(e) => {
+                  if (isPhone(e.target.value)) setBadPhone(false);
+                }}
+                onBlur={(e) =>
+                  setBadPhone(
+                    !!e.target.value.trim() && !isPhone(e.target.value),
+                  )
+                }
+              />
+            </label>
+            {badPhone && (
+              <p id="enquiry-phone-error" className="field-error" role="alert">
+                {phoneError}
+              </p>
+            )}
+          </div>
         )}
         <label className="wide">
           Subject
@@ -179,7 +205,7 @@ export default function ProjectEnquiry({
           <Link to="/privacy">Privacy notice</Link>
         </p>
         <div className="wide">
-          <button type="submit" disabled={status === 'pending'}>
+          <button type="submit" disabled={!ready || status === 'pending'}>
             {preview
               ? 'Continue to WhatsApp'
               : status === 'pending'

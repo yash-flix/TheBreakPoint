@@ -99,11 +99,12 @@
   border-radius: 6px;
   margin-bottom: 12px;
 }
-.enquiry button:hover {
+.enquiry button:not(:disabled):hover {
   background: #102450;
 }
 .enquiry button:disabled {
-  opacity: 0.7;
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 @media (max-width: 800px) {
   .enquiry {
