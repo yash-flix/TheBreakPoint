@@ -62,7 +62,13 @@
 .enquiry label {
   font-weight: 550;
 }
+.phone-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+}
 .enquiry input,
+.enquiry select,
 .enquiry textarea {
   display: block;
   width: 100%;
@@ -73,6 +79,10 @@
   background: #ffffffb3;
   font: 400 16px/1.5 var(--bp-sans);
   color: var(--bp-text);
+}
+.enquiry select {
+  min-height: 54px;
+  text-overflow: ellipsis;
 }
 .enquiry textarea {
   resize: vertical;
@@ -114,6 +124,10 @@
   }
 }
 @media (max-width: 540px) {
+  .phone-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
   .enquiry form {
     grid-template-columns: 1fr;
     gap: 18px;
